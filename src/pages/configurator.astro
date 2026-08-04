@@ -1,0 +1,14 @@
+---
+import Base from "../layouts/Base.astro";
+import Configurator from "../components/Configurator.jsx";
+---
+<Base title="Build My Sim — golf simulator configurator" description="Enter your room dimensions and budget to get a complete, fit-checked golf simulator stack.">
+  <section class="page">
+    <div class="wrap">
+      <span class="eyebrow">The tool</span>
+      <h1>Build My Sim</h1>
+      <p class="lede">Enter your space and budget. The engine filters by room fit, checks software compatibility, and budget-balances a complete stack — then shows the trade-offs honestly.</p>
+      <Configurator client:load />
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,27 @@
+---
+import Base from "../layouts/Base.astro";
+import CostCalculator from "../components/CostCalculator.jsx";
+---
+<Base title="How much does a golf simulator cost? (2026 breakdown)" description="A realistic, interactive breakdown of home golf simulator cost — launch monitor, software, screen, mat, projector and PC — at any budget.">
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">Cost</span>
+      <h1>How much does a golf simulator cost?</h1>
+      <p class="lede">Short answer: a genuinely usable full setup starts around <b>$1,500</b>, the popular "serious home" range is <b>$3,000–$8,000</b>, and premium bays run <b>$10,000+</b>. But the monitor is only part of it — here's where the money actually goes.</p>
+    </div>
+    <div class="wrap" style="margin-top:8px">
+      <CostCalculator client:load />
+    </div>
+    <div class="wrap prose" style="margin-top:26px">
+      <div class="placeholder"><b>[PLACEHOLDER]</b> Add your own cost commentary and a real photo of your build's receipt/line items — first-hand cost detail is exactly what ranks and earns trust.</div>
+      <h2 class="section-title">What drives the price</h2>
+      <ul>
+        <li><b>Launch monitor</b> — the biggest single line; radar units are cheaper, photometric units cost more but fit smaller rooms.</li>
+        <li><b>Software</b> — GSPro is a one-time ~$299 (needs a Windows PC); E6 is a yearly subscription.</li>
+        <li><b>Enclosure vs. net</b> — a net keeps you under $300; a full enclosure is $1,500+.</li>
+        <li><b>Projector & PC</b> — short-throw projectors cost more; a PC is only needed for GSPro/PC sims.</li>
+      </ul>
+      <p><a href="/configurator">Get an exact number for your room →</a></p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from "../../layouts/Base.astro";
+import EmailCapture from "../../components/EmailCapture.astro";
+const tools = [
+  { href: "/configurator", name: "Build My Sim", desc: "Enter your room & budget, get a complete compatible stack.", tag: "Configurator" },
+  { href: "/compare", name: "Compare Launch Monitors", desc: "Put any monitors side by side on the specs that decide a purchase.", tag: "Comparison" },
+  { href: "/how-much-does-a-golf-simulator-cost", name: "Cost Calculator", desc: "See where the money actually goes across the whole build.", tag: "Cost" },
+  { href: "/what-size-room-do-i-need", name: "Room Fit Checker", desc: "Will your ceiling, depth & width work? Which monitors fit?", tag: "Room" },
+  { href: "/is-a-golf-simulator-worth-it", name: "Worth-It Calculator", desc: "Compare a sim to your current green-fee + range spend.", tag: "ROI" },
+];
+---
+<Base title="Golf simulator tools & calculators" description="Free, brand-neutral tools to plan a home golf simulator: configurator, comparison, cost, room-fit and ROI calculators.">
+  <section class="page">
+    <div class="wrap">
+      <span class="eyebrow">Tools</span>
+      <h1>Decision tools, not listicles</h1>
+      <p class="lede">Every tool here gives you an answer for <em>your</em> room and budget — and shows the trade-offs honestly. That's the whole idea.</p>
+      <div class="cardgrid">
+        {tools.map((t) => (
+          <a class="pcard" href={t.href}>
+            <span class="tag">{t.tag}</span>
+            <span class="nm">{t.name}</span>
+            <span class="brand">{t.desc}</span>
+          </a>
+        ))}
+      </div>
+      <div style="margin-top:30px"><EmailCapture /></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getCollection } from "astro:content";
+const guides = await getCollection("guides");
+---
+<Base title="Golf simulator guides" description="Plain-English guides to planning, building, and getting the most from a home golf simulator.">
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">Guides</span>
+      <h1>Guides</h1>
+      <p class="lede">Honest, first-hand walkthroughs. <span style="color:var(--brass)">(Scaffold: starter guide is a placeholder — write these in your own voice.)</span></p>
+      <div class="cardgrid">
+        {guides.map((g) => (
+          <a class="pcard" href={`/guides/${g.slug}`}>
+            <span class="nm">{g.data.title}</span>
+            <span class="brand">{g.data.description}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

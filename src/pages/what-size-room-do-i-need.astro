@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import RoomChecker from "../components/RoomChecker.jsx";
+---
+<Base title="What size room do you need for a golf simulator?" description="Check whether your ceiling height, room depth and width will work for a golf simulator — and see exactly which launch monitors fit.">
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">Room</span>
+      <h1>What size room do I need?</h1>
+      <p class="lede">The three numbers that decide everything: <b>ceiling height</b> (can you swing?), <b>depth</b> (does a radar unit fit?), and <b>width</b> (screen size + handedness). Enter yours and see what works.</p>
+    </div>
+    <div class="wrap" style="margin-top:8px">
+      <RoomChecker client:load />
+    </div>
+    <div class="wrap prose" style="margin-top:26px">
+      <h2 class="section-title">Rules of thumb</h2>
+      <ul>
+        <li><b>Ceiling:</b> 9 ft+ is ideal; 8.5 ft works for most; under 8 ft, full driver swings get risky.</li>
+        <li><b>Depth:</b> radar monitors (Garmin R10, Mevo+) sit behind you and want ~16 ft+; photometric side units (SkyTrak, Launch Pro) work in ~12 ft.</li>
+        <li><b>Width:</b> ~10 ft is comfortable for one golfer; 12 ft+ lets a righty and lefty share without moving the mat.</li>
+      </ul>
+      <div class="placeholder"><b>[PLACEHOLDER]</b> Add photos + real measurements from your own room, and the workaround you used for any tight dimension.</div>
+    </div>
+  </section>
+</Base>

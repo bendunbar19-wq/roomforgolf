@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+const { title, description } = Astro.props;
+const siteName = "Room For Golf"; // brand — matches roomforgolf.com
+const fullTitle = title ? `${title} · ${siteName}` : `${siteName} — Build the right golf simulator`;
+const desc = description || "Brand-neutral golf simulator comparisons, a room-fit configurator, and honest buying guides.";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: "/tools", label: "Tools" },
+  { href: "/launch-monitors", label: "Launch Monitors" },
+  { href: "/compare", label: "Compare" },
+  { href: "/best", label: "Best Of" },
+  { href: "/guides/how-to-build-a-golf-simulator", label: "Guides" },
+  { href: "/about", label: "About" },
+];
+---
+<!-- NOTE: <html>/<head>/<body> live here because this is a full Astro layout (not an Artifact page). -->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:type" content="website" />
+    <script is:inline>
+      // apply saved theme before paint to avoid flash
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t) document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div class="disclosure">
+      Independent &amp; reader-supported — we may earn a commission from links, at no cost to you.
+      <a href="/how-we-make-money">How this works</a>.
+    </div>
+
+    <header class="site-head">
+      <div class="wrap">
+        <a class="brand" href="/"><span aria-hidden="true">⛳</span> Room For <span class="dot">Golf</span></a>
+        <nav class="nav" aria-label="Primary">
+          {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+        </nav>
+        <button class="themebtn" id="themebtn" aria-label="Toggle light / dark theme" title="Toggle theme">◐</button>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-foot">
+      <div class="wrap">
+        <div>
+          <a class="brand" href="/" style="font-size:16px"><span aria-hidden="true">⛳</span> Room For <span class="dot">Golf</span></a>
+          <p style="color:var(--ink-3);font-size:13.5px;max-width:34ch;margin-top:10px">
+            The brand-neutral way to plan a home golf simulator that fits your room, budget &amp; goals.
+          </p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <a href="/configurator">Build My Sim</a>
+          <a href="/launch-monitors">All launch monitors</a>
+          <a href="/best/best-under-1000">Best under $1,000</a>
+          <a href="/guides/how-to-build-a-golf-simulator">Guides</a>
+        </div>
+        <div>
+          <h4>Trust</h4>
+          <a href="/about">About</a>
+          <a href="/methodology">How we rank</a>
+          <a href="/how-we-make-money">How we make money</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/contact">Contact</a>
+        </div>
+        <div class="fine">
+          © {new Date().getFullYear()} {siteName}. Product prices &amp; specs are estimates and may be out of date — verify on the retailer's site before buying.
+          <!-- EDIT: add your business entity / affiliate-network disclosures as required. -->
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      document.getElementById("themebtn")?.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        var next = cur === "dark" ? "light" : (cur === "light" ? "dark" : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "light" : "dark"));
+        document.documentElement.setAttribute("data-theme", next);
+        try { localStorage.setItem("theme", next); } catch (e) {}
+      });
+    </script>
+  </body>
+</html>

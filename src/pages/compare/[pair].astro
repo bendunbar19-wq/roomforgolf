@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import { COMPARISONS, LM_BY_ID, RETAILERS } from "../../data/products.js";
+import { money } from "../../lib/format.js";
+import { depthReq } from "../../lib/engine.js";
+
+export function getStaticPaths() {
+  return COMPARISONS.map(({ a, b }) => ({
+    params: { pair: `${a}-vs-${b}` },
+    props: { a: LM_BY_ID[a], b: LM_BY_ID[b] },
+  }));
+}
+const { a, b } = Astro.props;
+const rows = [
+  ["Price", money(a.price), money(b.price)],
+  ["Technology", a.tech, b.tech],
+  ["Placement", a.placement, b.placement],
+  ["Min. ceiling", `${a.minCeiling} ft`, `${b.minCeiling} ft`],
+  ["Room depth needed", `≥ ${depthReq(a.placement)} ft`, `≥ ${depthReq(b.placement)} ft`],
+  ["Club data", a.clubData, b.clubData],
+  ["Accuracy", `${a.accuracy}/5`, `${b.accuracy}/5`],
+];
+---
+<Base title={`${a.name} vs ${b.name}`} description={`${a.name} vs ${b.name}: price, room fit, club data and accuracy compared.`}>
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">Head-to-head</span>
+      <h1>{a.name} vs {b.name}</h1>
+      <p class="lede">Same criteria, side by side. Which fits your room and budget? <a href="/configurator">Let the configurator decide →</a></p>
+
+      <div class="placeholder"><b>[PLACEHOLDER — your verdict]</b><br />Add a short, opinionated take: who should pick {a.name}, who should pick {b.name}, and why.</div>
+
+      <table class="spectable">
+        <thead><tr><th>Spec</th><th>{a.name}</th><th>{b.name}</th></tr></thead>
+        <tbody>
+          {rows.map((r) => <tr><th>{r[0]}</th><td class="mono">{r[1]}</td><td class="mono">{r[2]}</td></tr>)}
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px">
+        {[a, b].map((lm) => (
+          <div class="card">
+            <h3 style="margin:0 0 6px">{lm.name}</h3>
+            {lm.affiliate
+              ? <p style="margin:0">{RETAILERS.map((r) => <span class="retailer"><b>{r.name}</b> {r.rate}</span>)}</p>
+              : <p class="dealer-note" style="margin:0">Dealer-direct — no affiliate link.</p>}
+            <p style="margin:10px 0 0"><a href={`/launch-monitors/${lm.id}`}>Full {lm.name} review →</a></p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

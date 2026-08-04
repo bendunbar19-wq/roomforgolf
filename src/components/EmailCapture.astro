@@ -1,0 +1,14 @@
+---
+const { heading = "Save your build & get price-drop alerts", sub = "One short email when gear you're watching drops in price or a new launch monitor lands." } = Astro.props;
+---
+<section class="capture">
+  <div>
+    <h3>{heading}</h3>
+    <p>{sub}</p>
+    <p class="capture-note">[PLACEHOLDER] Wire this form to your email provider (Beehiiv, ConvertKit, Kit, MailerLite…). It does nothing yet.</p>
+  </div>
+  <form class="capture-form" onsubmit="return false;" aria-label="Newsletter signup (placeholder)">
+    <input type="email" placeholder="you@email.com" aria-label="Email address" />
+    <button type="submit">Notify me</button>
+  </form>
+</section>

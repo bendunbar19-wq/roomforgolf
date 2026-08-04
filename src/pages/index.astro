@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import Configurator from "../components/Configurator.jsx";
+import { LMS, BEST_LISTS } from "../data/products.js";
+import { money } from "../lib/format.js";
+const featured = LMS.filter((l) => ["r10","skytrak","launchpro","gc3"].includes(l.id));
+---
+<Base title="Build the right golf simulator for your room" description="A brand-neutral golf-simulator configurator: enter your room and budget, get a complete stack that actually fits.">
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Brand-neutral · reader-first</span>
+      <h1>Stop guessing which golf simulator fits your room.</h1>
+      <p class="lede">Enter your ceiling height, room size, and budget — get a complete, compatible stack (launch monitor, software, screen, mat, projector) that actually fits. No brand loyalty, no MAP-price games.</p>
+      <div class="hero-cta">
+        <a class="btn" href="/configurator">Build my sim →</a>
+        <a class="btn" href="/best/best-under-1000" style="background:var(--panel-2);color:var(--ink)">Best under $1,000</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page">
+    <div class="wrap">
+      <h2 class="section-title" id="configurator">Build My Sim</h2>
+      <p class="lede">Drag the sliders — the recommendation updates live.</p>
+      <Configurator client:load />
+    </div>
+  </section>
+
+  <section class="page" style="padding-top:0">
+    <div class="wrap">
+      <h2 class="section-title">Popular launch monitors</h2>
+      <div class="cardgrid">
+        {featured.map((lm) => (
+          <a class="pcard" href={`/launch-monitors/${lm.id}`}>
+            <span class="tag">{lm.tier}</span>
+            <span class="nm">{lm.name}</span>
+            <span class="brand">{lm.brand} · {lm.clubData} club data</span>
+            <span class="price">{money(lm.price)}</span>
+          </a>
+        ))}
+      </div>
+
+      <h2 class="section-title">Start with a shortlist</h2>
+      <div class="cardgrid">
+        {BEST_LISTS.map((b) => (
+          <a class="pcard" href={`/best/${b.slug}`}>
+            <span class="nm">{b.title}</span>
+            <span class="brand">{b.ids.length} picks →</span>
+          </a>
+        ))}
+      </div>
+
+      <div class="card" style="margin-top:26px">
+        <h3 style="margin:0 0 8px">Why trust these picks?</h3>
+        <p style="color:var(--ink-2);margin:0 0 10px">We rank by fit and value using a transparent, brand-neutral model — not by who pays the most. Here's exactly how, and how we make money.</p>
+        <a href="/methodology">Our methodology →</a> &nbsp; <a href="/how-we-make-money">How we make money →</a>
+      </div>
+    </div>
+  </section>
+</Base>

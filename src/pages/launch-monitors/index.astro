@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LMS } from "../../data/products.js";
+import { money } from "../../lib/format.js";
+const byPrice = [...LMS].sort((a, b) => a.price - b.price);
+---
+<Base title="All golf launch monitors, compared" description="Every launch monitor in our database with price, club data, room needs, and software compatibility.">
+  <section class="page">
+    <div class="wrap">
+      <span class="eyebrow">Database</span>
+      <h1>Launch monitors</h1>
+      <p class="lede">Every monitor we track, with the specs that actually decide a purchase: club data, placement (which drives room fit), and price. Not sure which suits your room? <a href="/configurator">Use the configurator →</a></p>
+      <div class="cardgrid">
+        {byPrice.map((lm) => (
+          <a class="pcard" href={`/launch-monitors/${lm.id}`}>
+            <span class="tag">{lm.tier}{lm.affiliate ? "" : " · dealer"}</span>
+            <span class="nm">{lm.name}</span>
+            <span class="brand">{lm.brand} · {lm.tech} · {lm.clubData} club data · {lm.placement}-placed</span>
+            <span class="price">{money(lm.price)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

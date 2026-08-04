@@ -1,0 +1,39 @@
+---
+import Base from "../../layouts/Base.astro";
+import { BEST_LISTS, LM_BY_ID, RETAILERS } from "../../data/products.js";
+import { money } from "../../lib/format.js";
+import { depthReq } from "../../lib/engine.js";
+
+export function getStaticPaths() {
+  return BEST_LISTS.map((list) => ({ params: { slug: list.slug }, props: { list } }));
+}
+const { list } = Astro.props;
+const picks = list.ids.map((id) => LM_BY_ID[id]).filter(Boolean);
+---
+<Base title={list.title} description={`${list.title} — our brand-neutral picks with room fit, club data and price.`}>
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">Shortlist</span>
+      <h1>{list.title}</h1>
+      <div class="placeholder"><b>[PLACEHOLDER — your intro]</b><br />{list.intro}</div>
+
+      {picks.map((lm, i) => (
+        <div class="card" style="margin-bottom:16px">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px">
+            <h3 style="margin:0">{i + 1}. {lm.name}</h3>
+            <span class="mono" style="font-weight:700;color:var(--accent)">{money(lm.price)}</span>
+          </div>
+          <p style="color:var(--ink-2);margin:8px 0">
+            {lm.brand} · {lm.tech} · {lm.clubData} club data · {lm.placement}-placed · needs ≥ {depthReq(lm.placement)} ft depth, {lm.minCeiling} ft ceiling.
+          </p>
+          <p class="placeholder" style="margin:8px 0"><b>[PLACEHOLDER]</b> {lm.editorial.verdict}</p>
+          {lm.affiliate
+            ? <p style="margin:0">{RETAILERS.map((r) => <span class="retailer"><b>{r.name}</b> {r.rate}</span>)} <a href={`/launch-monitors/${lm.id}`}>Full review →</a></p>
+            : <p class="dealer-note" style="margin:0">Dealer-direct — no affiliate link. <a href={`/launch-monitors/${lm.id}`}>Full review →</a></p>}
+        </div>
+      ))}
+
+      <p style="margin-top:20px"><a class="btn" href="/configurator">Match one to your exact room →</a></p>
+    </div>
+  </section>
+</Base>

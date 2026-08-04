@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import RoiCalculator from "../components/RoiCalculator.jsx";
+---
+<Base title="Is a golf simulator worth it? (ROI calculator)" description="Compare a home golf simulator to your current green-fee and driving-range spending, with a break-even and 5-year net calculator.">
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">ROI</span>
+      <h1>Is a golf simulator worth it?</h1>
+      <p class="lede">Depends entirely on how much you already spend on golf. Put your real numbers in — the calculator shows your break-even point and 5-year net versus green fees and range visits.</p>
+    </div>
+    <div class="wrap" style="margin-top:8px">
+      <RoiCalculator client:load />
+    </div>
+    <div class="wrap prose" style="margin-top:26px">
+      <div class="placeholder"><b>[PLACEHOLDER]</b> Add your honest take: the intangibles the math misses (weather-proof reps, family use, resale) and who genuinely shouldn't buy one.</div>
+      <p><a href="/configurator">Price a setup that fits your room →</a></p>
+    </div>
+  </section>
+</Base>

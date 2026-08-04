@@ -1,0 +1,23 @@
+---
+import Base from "../../layouts/Base.astro";
+import { BEST_LISTS, LM_BY_ID } from "../../data/products.js";
+import { money } from "../../lib/format.js";
+---
+<Base title="Best golf simulators & launch monitors, by use case" description="Curated, brand-neutral shortlists — by budget, room size, portability and goal.">
+  <section class="page">
+    <div class="wrap">
+      <span class="eyebrow">Shortlists</span>
+      <h1>Best-of, by what actually matters to you</h1>
+      <p class="lede">Curated by budget, room size, portability and goal — ranked by fit and value, not by commission. Want a pick for your exact room? <a href="/configurator">Use the configurator →</a></p>
+      <div class="cardgrid">
+        {BEST_LISTS.map((b) => (
+          <a class="pcard" href={`/best/${b.slug}`}>
+            <span class="nm">{b.title}</span>
+            <span class="brand">Top pick: {LM_BY_ID[b.ids[0]]?.name} · {money(LM_BY_ID[b.ids[0]]?.price)}</span>
+            <span class="price">{b.ids.length} picks →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>

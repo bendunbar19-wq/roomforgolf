@@ -1,0 +1,69 @@
+---
+import Base from "../../layouts/Base.astro";
+import { LMS, SOFTWARE, RETAILERS } from "../../data/products.js";
+import { money } from "../../lib/format.js";
+import { depthReq } from "../../lib/engine.js";
+
+export function getStaticPaths() {
+  return LMS.map((lm) => ({ params: { id: lm.id }, props: { lm } }));
+}
+const { lm } = Astro.props;
+const compatSw = lm.software.map((k) => SOFTWARE[k]?.name).filter(Boolean).join(", ");
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: lm.name,
+  brand: { "@type": "Brand", name: lm.brand },
+  offers: { "@type": "Offer", price: lm.price, priceCurrency: "USD" },
+};
+---
+<Base title={`${lm.name} review — specs, room fit & price`} description={`${lm.name}: ${lm.clubData} club data, ${lm.placement}-placed, needs ~${depthReq(lm.placement)} ft depth. Price ${money(lm.price)}.`}>
+  <section class="page">
+    <div class="wrap prose">
+      <span class="eyebrow">{lm.tier} · {lm.brand}</span>
+      <h1>{lm.name}</h1>
+      <p class="lede">{lm.tech} launch monitor · {lm.clubData} club data · {lm.placement}-placed · <span class="mono">{money(lm.price)}</span></p>
+
+      <div class="placeholder"><b>[PLACEHOLDER — your verdict]</b><br />{lm.editorial.verdict}</div>
+
+      <h2 class="section-title">Specs &amp; room fit</h2>
+      <table class="spectable">
+        <tbody>
+          <tr><th>Price (canonical)</th><td class="mono">{money(lm.price)}</td></tr>
+          <tr><th>Technology</th><td>{lm.tech}</td></tr>
+          <tr><th>Placement</th><td>{lm.placement}</td></tr>
+          <tr><th>Min. ceiling</th><td class="mono">{lm.minCeiling} ft</td></tr>
+          <tr><th>Room depth needed</th><td class="mono">≥ {depthReq(lm.placement)} ft</td></tr>
+          <tr><th>Club data</th><td>{lm.clubData}</td></tr>
+          <tr><th>Accuracy (relative)</th><td>{lm.accuracy}/5</td></tr>
+          <tr><th>Software</th><td>{compatSw}</td></tr>
+          <tr><th>Platforms</th><td>{lm.platforms.join(", ")}</td></tr>
+        </tbody>
+      </table>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div>
+          <h3>Pros</h3>
+          <ul>{lm.editorial.pros.map((p) => <li>{p}</li>)}</ul>
+        </div>
+        <div>
+          <h3>Cons</h3>
+          <ul>{lm.editorial.cons.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+
+      <h2 class="section-title">Where to buy</h2>
+      {lm.affiliate ? (
+        <p>
+          {RETAILERS.map((r) => <span class="retailer"><b>{r.name}</b> · {r.rate}</span>)}
+          <br /><small style="color:var(--ink-3)">EDIT: replace with your real affiliate deep-links per retailer.</small>
+        </p>
+      ) : (
+        <p class="dealer-note">{lm.name} is sold dealer-direct — there's no online affiliate link. You'd buy through a certified {lm.brand} dealer (no commission path for us to disclose).</p>
+      )}
+
+      <p style="margin-top:26px"><a class="btn" href="/configurator">See if it fits your room →</a></p>
+    </div>
+  </section>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonld)} />
+</Base>

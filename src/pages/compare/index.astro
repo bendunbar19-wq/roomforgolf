@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import CompareTool from "../../components/CompareTool.jsx";
+import { COMPARISONS, LM_BY_ID } from "../../data/products.js";
+---
+<Base title="Compare golf launch monitors side by side" description="Interactive launch-monitor comparison: pick any monitors and compare price, room fit, club data and accuracy.">
+  <section class="page">
+    <div class="wrap">
+      <span class="eyebrow">Comparison</span>
+      <h1>Compare launch monitors</h1>
+      <p class="lede">Pick any monitors below and compare them on the specs that actually decide a purchase — including the room-fit numbers most sites leave out.</p>
+      <CompareTool client:load />
+
+      <h2 class="section-title">Popular head-to-heads</h2>
+      <div class="cardgrid">
+        {COMPARISONS.map(({ a, b }) => (
+          <a class="pcard" href={`/compare/${a}-vs-${b}`}>
+            <span class="nm">{LM_BY_ID[a].name} vs {LM_BY_ID[b].name}</span>
+            <span class="brand">Full breakdown →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
